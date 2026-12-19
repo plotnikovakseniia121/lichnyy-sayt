@@ -6,7 +6,10 @@
   <meta name="description" content="Ксения Плотникова — финансовый директор и консультант по управлению финансами. Построение прозрачной системы управления финансами для российского и международного бизнеса.">
   <meta name="theme-color" content="#10271B">
   <title>Ксения Плотникова — финансовый директор и консультант</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <script src="vendor/pdfmake/pdfmake.min.js" defer></script>
+  <script src="vendor/pdfmake/vfs_fonts.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -181,12 +184,23 @@
             <p class="eyebrow">Формат и последовательность</p>
             <h2 id="formats-title">Как строится работа</h2>
           </div>
-          <p class="section-intro">Формат зависит от задачи компании. При полном цикле последовательность этапов адаптируется к исходному состоянию учёта и доступным данным.</p>
+          <p class="section-intro">Состав и глубина работы определяются задачами компании, состоянием управленческого учёта и доступными данными.</p>
         </div>
 
         <div class="work-formats-block">
-          <p class="work-label">Форматы помощи</p>
-          <p class="work-panel-intro">Можно начать с отдельной задачи или выбрать полный цикл внедрения.</p>
+          <p class="work-label">Формат сотрудничества</p>
+          <p class="work-panel-intro">Работу можно выстроить в одном из двух форматов.</p>
+          <div class="engagement-models">
+            <article>
+              <h3>Отдельная задача</h3>
+              <p>Диагностика, настройка аналитики или решение другого конкретного вопроса в области управления финансами.</p>
+            </article>
+            <article>
+              <h3>Полный цикл</h3>
+              <p>Построение или перестройка всей системы — от диагностики до регулярной отчётности и передачи процесса команде.</p>
+            </article>
+          </div>
+          <p class="work-services-label">Услуги финансового директора</p>
           <div class="work-options">
             <article>
               <span>01</span>
@@ -205,19 +219,6 @@
               <div><h3>Дальнейшее сопровождение</h3><p>Регулярный анализ результатов и экспертная поддержка собственника, CEO или внутренней финансовой команды после внедрения.</p></div>
             </article>
           </div>
-        </div>
-
-        <div class="work-flow">
-          <div class="work-flow-heading">
-            <p class="work-label">Полный цикл внедрения</p>
-            <p>Если задача требует построения системы целиком, работа проходит четыре последовательных этапа.</p>
-          </div>
-          <ol class="work-flow-steps">
-            <li><span>01</span><strong>Диагностика</strong></li>
-            <li><span>02</span><strong>Архитектура</strong></li>
-            <li><span>03</span><strong>Настройка и проверка</strong></li>
-            <li><span>04</span><strong>Регулярный цикл</strong></li>
-          </ol>
         </div>
 
         <aside class="role-note">
@@ -267,14 +268,24 @@
               <div><h4>Результат</h4><p>Аналитика помогает принимать решения о ценах, загрузке оборудования, системе мотивации и приоритетах развития направлений.</p></div>
             </div>
           </article>
+
+          <article class="case-card" id="fleet-case">
+            <div class="case-meta"><span>Аренда спецтехники</span><span>14 месяцев · 40+ единиц техники</span><span>≈ 30 млн ₽ выручки в месяц</span></div>
+            <h3>От общей прибыли — к экономике каждой машины</h3>
+            <div class="case-columns">
+              <div><h4>Задача</h4><p>С нуля создать управленческий учёт для 14 направлений и показать собственнику выручку, расходы и результат по каждой единице техники.</p></div>
+              <div><h4>Что сделано</h4><p>Внедрены ОПиУ, ДДС, управленческий баланс, распределение косвенных расходов и закрытие до 15-го числа. Настроен помашинный расчёт выручки, загрузки и прямых расходов.</p></div>
+              <div><h4>Результат</h4><p>Средняя рентабельность выросла с 2% до 7%. Выявлены 15 убыточных машин из 40 и контракты со ставками ниже переменных расходов. Пересматриваются цены, загрузка парка и автоматизация данных через CRM.</p></div>
+            </div>
+          </article>
+
         </div>
 
         <div class="other-work">
           <h3>Другие задачи</h3>
           <div class="other-grid">
-            <article><h4>Аренда спецтехники</h4><p>Управленческий учёт построен с нуля. Следующий этап — анализ загрузки, доходов, ремонта и запчастей по каждой единице техники; эта работа продолжается.</p></article>
-            <article><h4>Розничная торговля</h4><p>Ежедневный план-факт продаж, анализ запасов и ориентиры для своевременного пополнения востребованных позиций.</p></article>
-            <article><h4>Коммерческая недвижимость</h4><p>Анализ заполняемости и экономики объектов: затраты, арендный доход, срок окупаемости и альтернативный сценарий продажи.</p></article>
+            <article><h4>Оптовая и розничная торговля</h4><p>План-факт продаж, анализ выручки и маржинальности по каналам, товарных запасов, оборачиваемости и потребности в закупках.</p></article>
+            <article><h4>Жилая и коммерческая недвижимость</h4><p>Экономика жилых и коммерческих объектов: затраты и рентабельность строительства индивидуальных и многоквартирных домов, заполняемость и арендный доход коммерческих площадей, сроки окупаемости и сценарии продажи.</p></article>
           </div>
         </div>
       </div>
@@ -305,6 +316,259 @@
         </div>
       </div>
     </section>
+
+    <section class="section calculator" id="calculator" aria-labelledby="calculator-title">
+      <div class="container">
+        <div class="calculator-intro">
+          <div>
+            <p class="eyebrow" data-i18n="calculator.eyebrow">Экспресс-диагностика</p>
+            <h2 id="calculator-title" data-i18n="calculator.title">Сколько приносит ваш автопарк</h2>
+          </div>
+          <div class="calculator-intro-copy">
+            <p data-i18n="calculator.intro">Введите укрупнённые данные за один месяц. Калькулятор покажет предварительный результат по всему парку, средние показатели на одну машину и качество исходных данных.</p>
+            <p class="calculator-note" data-i18n="calculator.note">Расчёт не заменяет полноценный управленческий учёт. Если показатель неизвестен, оставьте поле пустым или отметьте «Не знаю» — калькулятор не будет считать его нулём.</p>
+            <p class="calculator-case-link"><span data-i18n="calculator.caseProof">Методика основана на 14-месячной работе с компанией по аренде спецтехники.</span> <a href="#fleet-case" data-i18n="calculator.caseLink">Посмотреть кейс ↑</a></p>
+          </div>
+        </div>
+
+        <form class="fleet-calculator" id="fleet-calculator" novalidate>
+          <div class="calculator-toolbar" aria-label="Действия с примером" data-i18n-aria="calculator.toolbarLabel">
+            <p data-i18n="calculator.toolbarText">Можно начать с пустой формы или посмотреть расчёт на обезличенном примере за август.</p>
+            <div class="calculator-toolbar-actions">
+              <button class="button button-secondary" type="button" id="load-august-example" data-i18n="calculator.loadExample">Загрузить пример</button>
+              <button class="text-button" type="button" id="reset-calculator" data-i18n="calculator.reset">Очистить</button>
+            </div>
+          </div>
+
+          <div class="calculator-layout">
+            <div class="calculator-inputs">
+              <fieldset class="calculator-card">
+                <legend class="calculator-legend" data-i18n="calculator.periodTitle">Период и основа расчёта</legend>
+                <div class="calculator-card-heading" aria-hidden="true">
+                  <span>01</span><h3 data-i18n="calculator.periodTitle">Период и основа расчёта</h3>
+                </div>
+                <div class="field-grid field-grid-three">
+                  <label class="field">
+                    <span data-i18n="calculator.month">Месяц</span>
+                    <input id="calc-month" name="month" type="month" value="2026-08">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="calculator.currency">Валюта</span>
+                    <select id="calc-currency" name="currency">
+                      <option value="RUB">₽ RUB</option>
+                      <option value="EUR">€ EUR</option>
+                      <option value="USD">$ USD</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="calculator.vatBasis">Суммы указаны</span>
+                    <select id="calc-vat" name="vatBasis">
+                      <option value="without" data-i18n="calculator.withoutVat">без НДС</option>
+                      <option value="with" data-i18n="calculator.withVat">с НДС</option>
+                    </select>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="calculator-card">
+                <legend class="calculator-legend" data-i18n="calculator.fleetTitle">Состав парка</legend>
+                <div class="calculator-card-heading" aria-hidden="true">
+                  <span>02</span><h3 data-i18n="calculator.fleetTitle">Состав парка</h3>
+                </div>
+                <p class="field-help" data-i18n="calculator.fleetHelp">Укажите все машины, включая те, которые не принесли выручку в выбранном месяце.</p>
+                <div class="field-grid field-grid-four">
+                  <label class="field">
+                    <span data-i18n="calculator.fleetTotal">Всего машин</span>
+                    <input id="fleet-total" name="fleetTotal" type="number" min="1" step="1" inputmode="numeric">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="calculator.fleetOwned">В собственности</span>
+                    <input id="fleet-owned" name="fleetOwned" type="number" min="0" step="1" inputmode="numeric">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="calculator.fleetLeased">В лизинге</span>
+                    <input id="fleet-leased" name="fleetLeased" type="number" min="0" step="1" inputmode="numeric">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="calculator.fleetExternal">Привлечённые</span>
+                    <input id="fleet-external" name="fleetExternal" type="number" min="0" step="1" inputmode="numeric">
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="calculator-card">
+                <legend class="calculator-legend" data-i18n="calculator.financialTitle">Выручка и расходы</legend>
+                <div class="calculator-card-heading" aria-hidden="true">
+                  <span>03</span><h3 data-i18n="calculator.financialTitle">Выручка и расходы</h3>
+                </div>
+                <div class="field-grid field-grid-two calculator-primary-fields">
+                  <label class="field">
+                    <span data-i18n="calculator.revenue">Выручка парка за месяц</span>
+                    <input id="fleet-revenue" name="revenue" type="number" min="0" step="0.01" inputmode="decimal">
+                  </label>
+                  <div class="field field-with-unknown">
+                    <label for="fleet-direct-costs" data-i18n="calculator.directCosts">Прямые расходы всего</label>
+                    <input id="fleet-direct-costs" name="directCosts" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="fleet-direct-costs"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                </div>
+                <p class="field-help" data-i18n="calculator.breakdownHelp">Если общая сумма расходов неизвестна, заполните доступные статьи ниже. Они нужны и для структуры затрат, но не будут повторно вычтены из общей суммы.</p>
+
+                <div class="expense-grid">
+                  <div class="field field-with-unknown">
+                    <label for="cost-drivers" data-i18n="calculator.costDrivers">Водители с начислениями</label>
+                    <input id="cost-drivers" name="costDrivers" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-drivers"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                  <div class="field field-with-unknown">
+                    <label for="cost-fuel" data-i18n="calculator.costFuel">Топливо</label>
+                    <input id="cost-fuel" name="costFuel" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-fuel"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                  <div class="field field-with-unknown">
+                    <label for="cost-refunds" data-i18n="calculator.costRefunds">Возвраты клиентам</label>
+                    <input id="cost-refunds" name="costRefunds" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-refunds"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                  <div class="field field-with-unknown">
+                    <label for="cost-depreciation" data-i18n="calculator.costDepreciation">Амортизация</label>
+                    <input id="cost-depreciation" name="costDepreciation" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-depreciation"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                  <div class="field field-with-unknown">
+                    <label for="cost-maintenance" data-i18n="calculator.costMaintenance">Ремонт, ТО и запчасти</label>
+                    <input id="cost-maintenance" name="costMaintenance" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-maintenance"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                  <div class="field field-with-unknown" id="lease-cost-field">
+                    <label for="cost-lease" data-i18n="calculator.costLease">Лизинговые платежи</label>
+                    <input id="cost-lease" name="costLease" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-lease"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                  <div class="field field-with-unknown" id="external-cost-field">
+                    <label for="cost-external" data-i18n="calculator.costExternal">Аренда привлечённой техники</label>
+                    <input id="cost-external" name="costExternal" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-external"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                  <div class="field field-with-unknown">
+                    <label for="cost-tax" data-i18n="calculator.costTax">Транспортный налог и страхование</label>
+                    <input id="cost-tax" name="costTax" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-tax"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                  <div class="field field-with-unknown">
+                    <label for="cost-other" data-i18n="calculator.costOther">Прочие прямые расходы</label>
+                    <input id="cost-other" name="costOther" type="number" min="0" step="0.01" inputmode="decimal">
+                    <label class="unknown-toggle"><input type="checkbox" data-unknown-for="cost-other"><span data-i18n="calculator.unknown">Не знаю</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <aside class="calculator-results" aria-live="polite" aria-labelledby="calculator-results-title">
+              <p class="result-kicker" data-i18n="calculator.resultKicker">Предварительный результат</p>
+              <h3 id="calculator-results-title" data-i18n="calculator.resultTitle">Экономика парка за месяц</h3>
+              <p class="result-status" id="result-status">Заполните выручку и количество машин</p>
+
+              <dl class="result-metrics">
+                <div class="result-metric result-metric-primary">
+                  <dt id="result-main-label">Результат после известных расходов</dt>
+                  <dd id="result-main">—</dd>
+                </div>
+                <div><dt data-i18n="calculator.resultRevenue">Выручка</dt><dd id="result-revenue">—</dd></div>
+                <div><dt id="result-cost-label">Известные расходы</dt><dd id="result-costs">—</dd></div>
+                <div><dt data-i18n="calculator.resultAverageRevenue">Выручка на машину</dt><dd id="result-average-revenue">—</dd></div>
+                <div><dt data-i18n="calculator.resultAverage">Результат на машину</dt><dd id="result-average">—</dd></div>
+                <div><dt data-i18n="calculator.resultCostShare">Доля расходов</dt><dd id="result-cost-share">—</dd></div>
+              </dl>
+
+              <div class="completeness">
+                <div><span data-i18n="calculator.completeness">Полнота данных</span><strong id="result-completeness">0%</strong></div>
+                <div class="completeness-track" aria-hidden="true"><span id="completeness-bar"></span></div>
+              </div>
+
+              <div class="cost-structure" id="cost-structure" hidden>
+                <h4 data-i18n="calculator.costStructure">Структура известных расходов</h4>
+                <div id="cost-bars"></div>
+              </div>
+
+              <div class="result-warnings" id="result-warnings"></div>
+              <div class="result-next-step">
+                <p class="result-next-step-label" data-i18n="calculator.nextStepLabel">Что делать дальше</p>
+                <h4 data-i18n="calculator.nextStepTitle">Получите полный разбор</h4>
+                <p data-i18n="calculator.nextStepText">Оставьте контакты — сайт сформирует PDF с вашими показателями, пояснениями и первыми рекомендациями. После этого я смогу предложить бесплатную диагностическую встречу.</p>
+                <div class="result-next-step-actions">
+                  <button class="button button-primary" id="open-lead-form" type="button" data-i18n="calculator.nextStepButton">Получить PDF и рекомендации</button>
+                  <span class="result-next-step-note" data-i18n="calculator.nextStepNote">PDF формируется автоматически на основе введённых данных.</span>
+                </div>
+              </div>
+              <p class="result-disclaimer" data-i18n="calculator.disclaimer">Расчёт предварительный: точность результата зависит от полноты введённых данных.</p>
+            </aside>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <dialog class="lead-dialog" id="lead-dialog" aria-labelledby="lead-dialog-title">
+      <form class="lead-form" id="lead-form" novalidate>
+        <button class="lead-dialog-close" id="close-lead-form" type="button" aria-label="Закрыть форму" data-i18n-aria="lead.close">×</button>
+        <p class="eyebrow eyebrow-dark" data-i18n="lead.eyebrow">PDF-отчёт</p>
+        <h2 id="lead-dialog-title" data-i18n="lead.title">Куда можно обратиться по результату</h2>
+        <p class="lead-form-intro" data-i18n="lead.intro">Заполните контакты. После проверки формы PDF автоматически скачается на ваше устройство.</p>
+        <p class="lead-test-notice" id="lead-test-notice" hidden data-i18n="lead.testNotice">Тестовый режим: контакты никуда не отправляются. Можно безопасно проверить форму и PDF.</p>
+
+        <div class="lead-name-grid">
+          <label class="lead-field">
+            <span data-i18n="lead.lastName">Фамилия</span>
+            <input id="lead-last-name" name="lastName" type="text" autocomplete="family-name" maxlength="80" required>
+          </label>
+          <label class="lead-field">
+            <span data-i18n="lead.firstName">Имя</span>
+            <input id="lead-first-name" name="firstName" type="text" autocomplete="given-name" maxlength="80" required>
+          </label>
+          <label class="lead-field">
+            <span data-i18n="lead.middleName">Отчество</span>
+            <input id="lead-middle-name" name="middleName" type="text" autocomplete="additional-name" maxlength="80">
+          </label>
+        </div>
+
+        <label class="lead-check lead-no-middle">
+          <input id="lead-no-middle" name="noMiddleName" type="checkbox">
+          <span data-i18n="lead.noMiddleName">Нет отчества</span>
+        </label>
+
+        <div class="lead-contact-grid">
+          <label class="lead-field">
+            <span data-i18n="lead.email">Email</span>
+            <input id="lead-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+          </label>
+          <label class="lead-field">
+            <span data-i18n="lead.phone">Номер телефона</span>
+            <input id="lead-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+7 900 000-00-00" required>
+          </label>
+        </div>
+
+        <fieldset class="lead-channel">
+          <legend data-i18n="lead.channel">Как с вами связаться</legend>
+          <label><input type="radio" name="preferredChannel" value="telegram" required> <span>Telegram</span></label>
+          <label><input type="radio" name="preferredChannel" value="whatsapp" required> <span>WhatsApp</span></label>
+        </fieldset>
+
+        <label class="lead-field lead-honeypot" aria-hidden="true">
+          <span>Company website</span>
+          <input name="website" type="text" tabindex="-1" autocomplete="off">
+        </label>
+
+        <label class="lead-check lead-consent">
+          <input id="lead-consent" name="consent" type="checkbox" required>
+          <span data-i18n="lead.consent">Я согласен(на) на обработку указанных персональных данных для получения отчёта и обратной связи.</span>
+        </label>
+        <p class="lead-privacy-note"><a href="privacy-draft.html" target="_blank" rel="noopener" data-i18n="lead.policy">Открыть проект политики обработки персональных данных</a></p>
+
+        <p class="lead-form-status" id="lead-form-status" role="status" aria-live="polite"></p>
+        <button class="button button-primary lead-submit" type="submit" data-i18n="lead.submit">Скачать PDF-отчёт</button>
+        <p class="lead-form-footnote" data-i18n="lead.footnote">Отчёт формируется автоматически. Заявка сохраняется в защищённой базе, а уведомление поступает Ксении в Telegram.</p>
+      </form>
+    </dialog>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">

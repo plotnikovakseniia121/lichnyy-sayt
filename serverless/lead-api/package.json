@@ -1,0 +1,12 @@
+{
+  "name": "fdkseniia-leads-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ydbjs/auth": "^6.3.2",
+    "@ydbjs/core": "^6.3.2",
+    "@ydbjs/query": "^6.4.0",
+    "@ydbjs/value": "^6.0.9"
+  }
+}
