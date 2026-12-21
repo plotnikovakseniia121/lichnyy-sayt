@@ -1,8 +1,12 @@
 import crypto from "node:crypto";
+import https from "node:https";
+import dns from "node:dns";
 import { MetadataCredentialsProvider } from "@ydbjs/auth/metadata";
 import { Driver } from "@ydbjs/core";
 import { query } from "@ydbjs/query";
 import { Json, Timestamp } from "@ydbjs/value/primitive";
+
+dns.setDefaultResultOrder("ipv4first");
 
 const ALLOWED_ORIGINS = new Set([
   "https://fdkseniia.pro",
@@ -178,21 +182,70 @@ function buildTelegramMessage(lead) {
   ].join("\n");
 }
 
-async function notifyTelegram(lead) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  if (!token) throw new Error("Telegram bot token is not configured");
+function postTelegramRelay(url, token, text, address) {
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify({ text });
+    const request = https.request(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Content-Length": Buffer.byteLength(body),
+        "Authorization": `Bearer ${token}`,
+      },
+      lookup: (_hostname, options, callback) => {
+        if (options?.all) callback(null, [{ address, family: 4 }]);
+        else callback(null, address, 4);
+      },
+    }, (response) => {
+      response.resume();
+      response.on("end", () => {
+        if (response.statusCode >= 200 && response.statusCode < 300) resolve();
+        else reject(new Error(`Telegram relay returned ${response.statusCode}`));
+      });
+    });
 
-  const response = await fetch("https://fdkseniia-leads.plotnikovakseniia121.workers.dev", {
+    request.setTimeout(8_000, () => request.destroy(new Error(`Telegram relay timeout via ${address}`)));
+    request.on("error", reject);
+    request.end(body);
+  });
+}
+
+async function notifyTelegram(lead) {
+  const relaySecret = process.env.TELEGRAM_RELAY_SECRET;
+  if (!relaySecret) throw new Error("Telegram relay secret is not configured");
+
+  const relayUrl = "https://fdkseniia-leads.plotnikovakseniia121.workers.dev";
+  const addresses = await dns.promises.resolve4(new URL(relayUrl).hostname);
+  let lastError;
+  for (const address of addresses) {
+    try {
+      await postTelegramRelay(relayUrl, relaySecret, buildTelegramMessage(lead), address);
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError || new Error("Telegram relay has no IPv4 addresses");
+}
+
+async function notifyGoogleSheet(lead) {
+  const url = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+  const secret = process.env.GOOGLE_SHEETS_WEBHOOK_SECRET;
+  if (!url || !secret) throw new Error("Google Sheets webhook is not configured");
+
+  const response = await fetch(url, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${token}`,
-    },
-    body: JSON.stringify({ text: buildTelegramMessage(lead) }),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ secret, lead }),
+    redirect: "follow",
     signal: AbortSignal.timeout(12_000),
   });
 
-  if (!response.ok) throw new Error(`Telegram relay returned ${response.status}`);
+  if (!response.ok) throw new Error(`Google Sheets webhook returned ${response.status}`);
+  const result = await response.json().catch(() => null);
+  if (!result?.ok) {
+    throw new Error(`Google Sheets webhook rejected request: ${result?.error || "unknown"}`);
+  }
 }
 
 export async function handler(event) {
@@ -211,8 +264,18 @@ export async function handler(event) {
     const { payload, calculatorJson, errors } = validatePayload(input);
     if (errors.length) return jsonResponse(400, { ok: false, error: "validation_failed", fields: errors }, origin);
 
-    const lead = { id: crypto.randomUUID(), payload, calculatorJson };
+    const lead = {
+      id: crypto.randomUUID(),
+      submittedAt: new Date().toISOString(),
+      payload,
+      calculatorJson,
+    };
     await storeLead(lead);
+    try {
+      await notifyGoogleSheet(lead);
+    } catch (sheetError) {
+      console.error("Google Sheets notification failed", sheetError);
+    }
     try {
       await notifyTelegram(lead);
     } catch (notificationError) {

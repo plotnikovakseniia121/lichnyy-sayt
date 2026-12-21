@@ -1166,7 +1166,7 @@ function buildPdfDefinition(snapshot) {
     footer(currentPage, pageCount) {
       return {
         columns: [
-          { text: "fdkseniia.pro · plotnikovakseniia121@yandex.ru", alignment: "left" },
+          { text: "fdkseniia.pro · plotnikovaksenia121@yandex.ru", alignment: "left" },
           { text: `${currentPage} / ${pageCount}`, alignment: "right" },
         ],
         margin: [46, 16, 46, 0],
